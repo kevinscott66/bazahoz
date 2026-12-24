@@ -8,9 +8,9 @@
 
 **Статус:** Работающий продукт. Проверено: сентябрь 2026.
 
-[Live app](https://vahta.razvedchick.ru/vahtahoz.html) · [Portfolio](https://dobropalm.tech/ru/)
+[Открыть приложение](https://vahta.razvedchick.ru/vahtahoz.html) · [Портфолио](https://dobropalm.tech/ru/)
 
-![VahtaHoz public entry screen](https://dobropalm.tech/assets/media/vahtahoz.webp)
+![Публичный экран входа VahtaHoz](https://dobropalm.tech/assets/media/vahtahoz.webp)
 
 _Публичный экран в чистой сессии, без рабочих данных._
 
@@ -22,7 +22,7 @@ _Публичный экран в чистой сессии, без рабочи
 
 Продуктовая логика, конструкция приложения и конечный результат. В разработке использую AI-инструменты; архитектурные решения принимаю сам.
 
-## Engineering highlights
+## Инженерные решения
 
 - Отдельные кэши stable и beta: тестирование не должно стирать офлайн-данные рабочего канала.
 - Supabase RLS и функции администрирования аккаунтов.
@@ -30,14 +30,14 @@ _Публичный экран в чистой сессии, без рабочи
 
 ## Архитектура и стек
 
-| Layer | Implementation |
+| Слой | Реализация |
 |---|---|
-| UI | HTML / JavaScript PWA, service worker |
-| Backend / data | Supabase, PostgreSQL, RLS, Edge Functions |
-| Packaging | Capacitor Android, Tauri desktop |
-| Delivery | GitHub Actions, separate stable/beta channels |
+| Интерфейс | HTML / JavaScript PWA, service worker |
+| Сервер / данные | Supabase, PostgreSQL, RLS, Edge Functions |
+| Сборка | Capacitor Android, Tauri desktop |
+| Выпуск | GitHub Actions, отдельные каналы stable/beta |
 
-## Quick start
+## Быстрый старт
 
 ```bash
 git clone https://github.com/kevinscott66/bazahoz.git
@@ -56,7 +56,7 @@ python3 -m http.server 8777 --bind 127.0.0.1
 - При изменении beta обновляйте версию приложения и её кэша.
 - Промоция копирует `beta/vahtahoz.html` → `vahtahoz.html` и синхронизирует версию корневого кэша.
 - **Не копировать `beta/sw.js` в корень.** Это уже приводило к удалению кэша stable.
-- [Android release instructions](docs/ANDROID_RELEASE.md)
+- [Инструкция выпуска Android](docs/ANDROID_RELEASE.md)
 
 ## Данные и безопасность
 
@@ -68,8 +68,8 @@ python3 -m http.server 8777 --bind 127.0.0.1
 
 Офлайн-сценарии не означают доступность всех облачных функций без сети. Нативные сборки имеют собственный цикл обновления. Документированный сбой с кэшем показал, почему каналы должны владеть только своими данными.
 
-[Audit notes](docs/AUDIT_REPORT.md) · [Stock recovery](docs/RUNBOOK_STOCK_RECOVERY.md)
+[Заметки аудита](docs/AUDIT_REPORT.md) · [Восстановление складских данных](docs/RUNBOOK_STOCK_RECOVERY.md)
 
-## License
+## Лицензия
 
 MIT - [LICENSE](LICENSE).
